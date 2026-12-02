@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#12171D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Розклад</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ЕКРАН 1: РОЗКЛАД -->
+    <section id="screen-schedule" class="screen active">
+      <header class="topbar">
+        <div class="topbar-spacer"></div>
+        <div class="header-center">
+          <h1 class="screen-title">Розклад</h1>
+          <div class="month-picker-wrap">
+            <select id="monthSelect" class="month-select" aria-label="Вибір місяця">
+              <option value="0">січень</option>
+              <option value="1">лютий</option>
+              <option value="2">березень</option>
+              <option value="3">квітень</option>
+              <option value="4">травень</option>
+              <option value="5">червень</option>
+              <option value="6">липень</option>
+              <option value="7">серпень</option>
+              <option value="8">вересень</option>
+              <option value="9">жовтень</option>
+              <option value="10">листопад</option>
+              <option value="11" selected>грудень</option>
+            </select>
+            <span class="month-caret">⌄</span>
+          </div>
+        </div>
+        <button id="avatarScheduleBtn" class="avatar-btn" title="Профіль">
+          <img src="avatar.jpg" alt="Аватар" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="avatar-fallback" style="display:none;">А</span>
+        </button>
+      </header>
+
+      <div id="daysStrip" class="days-strip"></div>
+
+      <main id="scheduleList" class="schedule-list"></main>
+
+      <button id="backTodayBtn" class="fab-back" title="Повернутись до обраного дня">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 14 4 9 9 4"></polyline>
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ЕКРАН 2: МІЙ КАБІНЕТ -->
+    <section id="screen-profile" class="screen">
+      <header class="topbar simple-topbar">
+        <div class="topbar-spacer"></div>
+        <h1 class="screen-title">Мій кабінет</h1>
+        <button id="avatarProfileBtn" class="avatar-btn" title="Профіль">
+          <img src="avatar.jpg" alt="Аватар" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="avatar-fallback" style="display:none;">А</span>
+        </button>
+      </header>
+
+      <main class="cabinet-content">
+        <div class="cabinet-group">
+          <h2 class="group-heading">Успішність</h2>
+          <p class="group-subtitle">Інформація про вашу успішність</p>
+
+          <div class="cabinet-card">
+            <button class="cabinet-row" data-subscreen="grades">
+              <div class="row-icon">📊</div>
+              <div class="row-text">
+                <div class="row-title">Поточна успішність</div>
+                <div class="row-desc">Остання зміна 29 листопада 13:12<br />0, Електричні вимірювання</div>
+              </div>
+              <span class="row-arrow">›</span>
+            </button>
+
+            <button class="cabinet-row" data-maintenance="Статистика оцінок">
+              <div class="row-icon">📈</div>
+              <div class="row-text">
+                <div class="row-title">
+                  <span class="beta-pill">beta</span> Статистика оцінок
+                </div>
+                <div class="row-desc">Середній бал за весь період - 62.20</div>
+              </div>
+              <span class="row-arrow">›</span>
+            </button>
+
+            <button class="cabinet-row" data-maintenance="Семестрові бали">
+              <div class="row-icon">📋</div>
+              <div class="row-text">
+                <div class="row-title">Семестрові бали</div>
+                <div class="row-desc">Семестрові бали з ваших дисциплін та підсумковий бал</div>
+              </div>
+              <span class="row-arrow">›</span>
+            </button>
+
+            <button class="cabinet-row" data-maintenance="Модулі">
+              <div class="row-icon">🎓</div>
+              <div class="row-text">
+                <div class="row-title">
+                  <span class="beta-pill">beta</span> Модулі
+                </div>
+                <div class="row-desc">Ваші модулі у Moodle</div>
+              </div>
+              <span class="row-arrow">›</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cabinet-group">
+          <h2 class="group-heading">Профіль</h2>
+          <p class="group-subtitle">Ваші дані та навчальний план</p>
+
+          <div class="cabinet-card">
+            <button class="cabinet-row" data-subscreen="personal">
+              <div class="row-icon">🪪</div>
+              <div class="row-text">
+                <div class="row-title">Анкетні дані</div>
+                <div class="row-desc">Уся інформація про вас</div>
+              </div>
+              <span class="row-arrow">›</span>
+            </button>
+
+            <button class="cabinet-row" data-subscreen="group">
+              <div class="row-icon">👥</div>
+              <div class="row-text">
+                <div class="row-title">Група</div>
+                <div class="row-desc">Список ваших одногрупників</div>
+              </div>
+              <span class="row-arrow">›</span>
+            </button>
+
+            <button class="cabinet-row" data-maintenance="Мої курси">
+              <div class="row-icon">📚</div>
+              <div class="row-text">
+                <div class="row-title">
+                  <span class="beta-pill">beta</span> Мої курси
+                </div>
+                <div class="row-desc">Ваші курси в Moodle</div>
+              </div>
+              <span class="row-arrow">›</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ПІДЕКРАН 3: ПОТОЧНА УСПІШНІСТЬ -->
+    <section id="screen-grades" class="screen">
+      <header class="topbar sub-topbar">
+        <button class="back-btn" data-back="profile" aria-label="Назад">←</button>
+        <h1 class="screen-title sub-title">Поточна успішність</h1>
+        <div class="topbar-spacer"></div>
+      </header>
+
+      <main class="sub-content">
+        <button class="info-box-card clickable-box" data-maintenance="Хронологія оцінок">
+          <div>
+            <div class="info-box-title">Хронологія оцінок</div>
+            <div class="info-box-desc">Остання зміна 29 листопада 13:12<br />0, Електричні вимірювання</div>
+          </div>
+          <span class="row-arrow">›</span>
+        </button>
+
+        <div class="semester-card">
+          <h2 class="semester-heading">Перший семестр</h2>
+          <div id="subjectsList" class="subjects-list"></div>
+        </div>
+
+        <div class="semester-card">
+          <h2 class="semester-heading">Другий семестр</h2>
+          <div class="semester-empty">Ще немає</div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ПІДЕКРАН 4: ВАШІ АНКЕТНІ ДАНІ -->
+    <section id="screen-personal" class="screen">
+      <header class="topbar sub-topbar">
+        <button class="back-btn" data-back="profile" aria-label="Назад">←</button>
+        <h1 class="screen-title sub-title">Ваші анкетні дані</h1>
+        <div class="topbar-spacer"></div>
+      </header>
+
+      <main class="sub-content personal-sheet">
+        <h2 class="personal-main-heading">Анкетні дані студента</h2>
+        <p class="personal-note">
+          Якщо ви виявили помилку в анкетних даних, для її виправлення зверніться в ваш деканат
+        </p>
+
+        <div class="personal-student-name">Солодкий Андрій Олександрович</div>
+
+        <div class="personal-section-title">Загальні дані</div>
+        <ul class="personal-list">
+          <li>Дата народження <strong>15.08.2008</strong></li>
+          <li>Стать <strong>Чол</strong></li>
+          <li>Попереднє ПІБ студента</li>
+          <li>Країна, з якої навчається студент <strong>УКРАЇНА</strong></li>
+          <li>Прізвище англ. <strong>Solodkyi</strong></li>
+          <li>Ім`я англ. <strong>Andrii</strong></li>
+          <li>По батькові англ. <strong>Oleksandrovych</strong></li>
+          <li>Джерело даних англ. написання <strong>за транслітерацією</strong></li>
+          <li>Серія та № закордонного паспорта</li>
+        </ul>
+
+        <div class="personal-section-title">Дані документа, що встановлює особу</div>
+        <ul class="personal-list">
+          <li>Документ, що встановлює особу <strong>Паспорт громадянина України з безконтактним електронним носієм</strong></li>
+          <li>Серія документа</li>
+          <li>Номер документа <strong>008242474</strong></li>
+          <li>Дата видачі документа <strong>20.09.2022</strong></li>
+          <li>Ким видано документ <strong>5610</strong></li>
+          <li>Дата закінчення дії документа <strong>20.09.2026</strong></li>
+          <li>УНЗР <strong>20080815-05371</strong></li>
+        </ul>
+
+        <div class="personal-section-title">Місце народження / реєстрації</div>
+        <ul class="personal-list">
+          <li>Регіон України (область (місто) народж.) <strong>Рівненська область</strong></li>
+          <li>Район / місто народження <strong>м. Рівне</strong></li>
+        </ul>
+      </main>
+    </section>
+
+    <!-- ПІДЕКРАН 5: МОЯ ГРУПА -->
+    <section id="screen-group" class="screen">
+      <header class="topbar sub-topbar">
+        <button class="back-btn" data-back="profile" aria-label="Назад">←</button>
+        <h1 class="screen-title sub-title">Моя група</h1>
+        <div class="group-header-actions">
+          <button class="icon-action-btn" data-maintenance="Сортування списку" title="Сортування">☰</button>
+          <button class="icon-action-btn" data-maintenance="Режим перегляду" title="Перегляд">❐</button>
+        </div>
+      </header>
+
+      <main id="groupList" class="group-list"></main>
+    </section>
+
+    <!-- МОДАЛЬНЕ ВІКНО ЗАГЛУШКИ «НА ОБСЛУГОВУВАННІ» -->
+    <div id="maintenanceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="maintenance-icon">🛠️</div>
+        <h3 id="maintenanceTitle" class="maintenance-title">На обслуговуванні</h3>
+        <p class="maintenance-text">
+          Цей розділ тимчасово недоступний через проведення технічних робіт. Спробуйте пізніше.
+        </p>
+        <button id="closeModalBtn" class="modal-btn">Зрозуміло</button>
+      </div>
+    </div>
+
+    <!-- НИЖНЯ НАВІГАЦІЯ -->
+    <nav class="bottom-nav" aria-label="Основна навігація">
+      <button class="nav-item active" data-tab="schedule">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Розклад</span>
+      </button>
+
+      <button class="nav-item" data-tab="search" data-maintenance="Пошук">
+        <span class="nav-icon">🔍</span>
+        <span class="nav-label">Пошук</span>
+      </button>
+
+      <button class="nav-item" data-tab="notifications" data-maintenance="Сповіщення">
+        <span class="nav-icon">🔔</span>
+        <span class="nav-label">Сповіщення</span>
+      </button>
+
+      <button class="nav-item" data-tab="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Профіль</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
